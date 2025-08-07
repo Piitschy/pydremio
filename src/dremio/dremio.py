@@ -10,6 +10,7 @@ __all__ = ["Dremio"]
 from ._mixins import (
     BaseClass,
     _MixinCatalog,
+    _MixinSource,
     _MixinSQL,
     _MixinQuery,
     _MixinDataset,
@@ -33,6 +34,7 @@ class Dremio(
     _MixinDataset,
     _MixinReflection,
     _MixinSQL,
+    _MixinSource,
     _MixinCatalog,
     BaseClass,
 ):

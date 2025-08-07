@@ -1,10 +1,11 @@
 from dataclasses import dataclass, field
 from uuid import UUID
-from typing import Optional, Literal, Union
+from typing import Optional, Literal, Union, Any
 from datetime import datetime
 
 from .custom_objects import CatalogElement
-from .dremio_utils import Config, MetadataPolicy
+from .dremio_utils import MetadataPolicy
+from .sources import SourceConfig
 
 from .accesscontrol import (
     Owner,
@@ -59,9 +60,10 @@ class Source:
     accelerationNeverExpire: bool
     allowCrossSourceSelection: bool
     disableMetadataValidityCheck: bool
-    config: Optional[Config] = None
+    config: Optional[dict[str,Any]|SourceConfig] = None
     checkTableAuthorizer: Optional[bool] = None
     children: Optional[list[CatalogElement]] = None
     accessControlList: Optional[AccessControlList] = None
     permissions: Optional[list[Privilege]] = None
     owner: Optional[Owner] = None
+

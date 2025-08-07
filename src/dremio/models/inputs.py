@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from typing import Optional, Any, Literal
 
+from dremio.models.sources import SourceConfig
+
 from .custom_objects import AccessControlList
 from .dremio_utils import MetadataPolicy
 from ..utils.converter import path_to_list
@@ -42,9 +44,9 @@ class NewSpace:
 class NewSource:
     type: str
     name: str
-    tag: Optional[str]
-    config: Optional[dict[str, Any]]
-    metadataPolicy: Optional[MetadataPolicy]
+    config: Optional[dict[str, Any]|SourceConfig] = None
+    tag: Optional[str] = None
+    metadataPolicy: Optional[MetadataPolicy] = None
     accelerationGracePeriodMs: Optional[int] = None
     accelerationRefreshPeriodMs: Optional[int] = None
     accelerationNeverExpire: Optional[bool] = None

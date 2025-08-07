@@ -1,6 +1,7 @@
 __all__ = [
     "BaseClass",
     "_MixinCatalog",
+    "_MixinSource",
     "_MixinDataset",
     "_MixinFolder",
     "_MixinSQL",
@@ -14,6 +15,7 @@ __all__ = [
 
 from .baseclass import Dremio as BaseClass
 from ._catalog import _MixinCatalog
+from ._source import _MixinSource
 from ._dataset import _MixinDataset
 from ._folder import _MixinFolder
 from ._sql import _MixinSQL

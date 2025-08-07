@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Optional, Any, Literal, Union
 from uuid import UUID
 
@@ -11,23 +11,6 @@ class DatasetAccelerationRefreshPolicy:
     accelerationNeverExpire: bool
     accelerationNeverRefresh: bool
     refreshField: Optional[str] = None
-
-
-@dataclass
-class Config:
-    accessKey: str
-    secure: bool
-    externalBucketlist: list[str]
-    rootPath: str
-    enableAsync: bool
-    compatibilityMode: bool
-    isCachingEnabled: bool
-    maxCacheSpacePct: int
-    requesterPays: bool
-    enableFileStatusCheck: bool
-    defaultCtasFormat: str
-    isPartitionInferenceEnabled: bool
-    credentialType: str
 
 
 @dataclass
@@ -53,6 +36,15 @@ class MetadataPolicy:
     deleteUnavailableDatasets: bool
     autoPromoteDatasets: bool
 
+default_metadata_policy = MetadataPolicy(
+    authTTLMs=86400000,
+    namesRefreshMs=3600000,
+    datasetRefreshAfterMs=3600000,
+    datasetExpireAfterMs=3600000,
+    datasetUpdateMode="PREFETCH_QUERIED",
+    deleteUnavailableDatasets=True,
+    autoPromoteDatasets=False
+)
 
 @dataclass
 class File:
